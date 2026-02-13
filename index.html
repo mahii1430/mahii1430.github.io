@@ -1,51 +1,121 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>For Someone Special 💖</title>
+<title>For My Favorite Human 💖</title>
+
 <style>
 body {
     text-align: center;
-    font-family: Arial;
-    background-color: #ffe6f0;
-    padding-top: 100px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #ffe6f0, #ffd6eb);
+    overflow: hidden;
+    margin-top: 80px;
 }
+
+h1 {
+    font-size: 35px;
+}
+
+p {
+    width: 80%;
+    margin: auto;
+    font-size: 18px;
+}
+
 button {
     padding: 15px 25px;
     font-size: 18px;
-    margin: 10px;
-    border-radius: 10px;
+    margin: 15px;
+    border-radius: 12px;
     border: none;
     cursor: pointer;
+    position: relative;
 }
-.yes {
+
+#yesBtn {
     background-color: #ff4d88;
     color: white;
 }
-.no {
+
+#noBtn {
     background-color: white;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
 }
 </style>
 </head>
+
 <body>
 
-<h1>Will You Be My Valentine? 💌</h1>
+<h1>Dear My Love 💌</h1>
 
 <p>
-After reviewing our chats...  
-After analyzing your cuteness levels...  
-After serious investigation...  
+From the moment we started talking...  
+To the random laughs...  
+To the late night conversations...  
+
+Somehow you became my favorite notification.  
+My favorite smile.  
+My favorite person. 🥹  
+
+After deep investigation and emotional research...  
 
 Conclusion:  
-You are officially my favorite human 🥹💖
+You are 100% my person. 💖
 </p>
 
-<button class="yes" onclick="alert('YAYYYYY 😭💖 Best boyfriend ever!')">
-Yes 💕
-</button>
+<h2>So I have one important question...</h2>
 
-<button class="no" onclick="alert('Error 404: Wrong answer 😌 Try again.')">
-No 🙃
-</button>
+<h1>Will You Be My Valentine? 🌹</h1>
+
+<button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+<button id="noBtn" onmouseover="moveButton()">No 🙃</button>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function sayYes() {
+    document.body.innerHTML = `
+    <h1 style="margin-top:150px;">YAYYYYY 😭💖</h1>
+    <h2>You just made me the happiest person alive 💕</h2>
+    <p>I love you more than words can explain.</p>
+    `;
+}
+
+function moveButton() {
+    var button = document.getElementById("noBtn");
+    button.style.position = "absolute";
+    button.style.left = Math.random() * window.innerWidth + "px";
+    button.style.top = Math.random() * window.innerHeight + "px";
+}
+
+// Floating hearts
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
 
 </body>
 </html>
